@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DigitAI | Handwriting Recognition</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Digit<span>AI.</span></div>
+        <div class="nav-tag">AI POWERED RECOGNITION</div>
+    </nav>
+
+    <main class="container">
+
+        <section class="hero">
+
+            <div class="badge">✦ DEEP LEARNING TECHNOLOGY</div>
+
+            <h1>
+                Every Number Has<br>
+                <span>A Story.</span>
+            </h1>
+
+            <p>
+                Transform handwritten digits into digital intelligence.<br>
+                Upload your image and let AI recognize the number.
+            </p>
+
+        </section>
+
+        <section class="upload-card">
+
+            <div class="card-heading">
+                <h2>Digit Recognition</h2>
+                <p>Upload your handwritten digit (0–9)</p>
+            </div>
+
+            <div class="upload-area" id="dropArea">
+
+                <div class="upload-icon">↑</div>
+
+                <h3>Drop your image here</h3>
+
+                <p>or browse files from your device</p>
+
+                <input
+                    type="file"
+                    id="imageInput"
+                    accept="image/png,image/jpeg"
+                    hidden
+                >
+
+                <button class="browse-btn" id="browseBtn">
+                    Choose Image
+                </button>
+
+                <p class="file-info">PNG, JPG or JPEG</p>
+
+            </div>
+
+            <div id="previewContainer"
+                 class="preview-container"
+                 hidden>
+
+                <img id="previewImage" alt="Uploaded digit">
+
+                <p id="fileName"></p>
+
+                <button id="predictBtn" class="predict-btn">
+                    Recognize Digit →
+                </button>
+
+                <button id="resetBtn" class="reset-btn" hidden>
+                    ↻ Upload Another Image
+                </button>
+
+            </div>
+
+            <div id="result" class="result" hidden>
+
+                <p>AI PREDICTION</p>
+
+                <h1 id="predictedDigit">0</h1>
+
+                <h3 id="confidence"></h3>
+
+                <h4>Digit Probabilities</h4>
+
+                <div id="probabilities"></div>
+
+            </div>
+
+        </section>
+
+        <footer>
+            <p>Powered by CNN · TensorFlow · Python</p>
+            <p>© 2026 DigitAI. Intelligent Handwriting Recognition.</p>
+        </footer>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
